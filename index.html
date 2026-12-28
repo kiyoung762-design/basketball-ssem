@@ -711,6 +711,21 @@
   .info .bk-card .bk-chip{height:27px; padding:0 8px; font-size:10.8px}
   .info .bk-card .bk-chip .bk-em{font-size:11.5px}
 
+  /* ── 자매 앱 「전국유소년농구대회」 슬림 안내 — 목록 맨 위 한 곳 ──
+     대회 일정·접수 알림·팀 전력분석을 모은 자매 앱(/courton/)으로 보내는 링크. */
+  .kid-bar{
+    flex:none; display:flex; align-items:center; gap:8px; width:100%; box-sizing:border-box;
+    padding:8px 10px 8px 12px; margin:0 0 9px; border-radius:12px; text-decoration:none; color:#fff;
+    background:linear-gradient(95deg, rgba(249,115,22,.20), rgba(249,115,22,.06) 70%, rgba(255,255,255,.03));
+    border:1px solid rgba(249,115,22,.45);
+  }
+  .kid-bar:active{transform:scale(.99)}
+  .kid-bar .kb-ic{flex:none; font-size:17px; line-height:1}
+  .kid-bar .kb-tx{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px}
+  .kid-bar .kb-tx b{font-size:12.5px; font-weight:800; letter-spacing:-.25px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .kid-bar .kb-tx span{font-size:10.5px; font-weight:500; letter-spacing:-.15px; color:rgba(255,255,255,.68); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .kid-bar .kb-go{flex:none; font-size:11px; font-weight:800; letter-spacing:-.2px; color:#ffb86b; white-space:nowrap}
+
   .sh-empty{padding:48px 20px; text-align:center;
     color:rgba(255,255,255,.5); font-size:12.5px; line-height:1.6}
   .sh-empty b{display:block; margin-bottom:6px; color:#fff; font-size:14.5px; font-weight:600}
@@ -1490,6 +1505,28 @@
     var s = document.createElement("span"); s.textContent = p.sub;
     tx.appendChild(b); tx.appendChild(s);
     a.appendChild(ic); a.appendChild(tx);
+    return a;
+  }
+
+  /* ── 자매 앱 「전국유소년농구대회」 한 줄 안내 ────────────────
+     대회 일정·접수 알림·팀 전력분석을 모은 자매 앱(/courton/)으로 보내는 슬림 링크.
+     목록 맨 위 한 곳에만 둔다. */
+  var KID_APP = { name: "전국 유소년 농구대회", sub: "대회 일정·접수 알림·팀 전력분석 보기", icon: "🏆", url: "https://kiyoung762-design.github.io/courton/" };
+  function makeKidBar() {
+    var a = document.createElement("a");
+    a.className = "kid-bar";
+    a.href = KID_APP.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("data-kid-app", "courton");
+    a.setAttribute("aria-label", "자매 앱 · " + KID_APP.name + " — " + KID_APP.sub + " (새 창)");
+    var ic = document.createElement("span"); ic.className = "kb-ic"; ic.setAttribute("aria-hidden", "true"); ic.textContent = KID_APP.icon;
+    var tx = document.createElement("span"); tx.className = "kb-tx";
+    var b = document.createElement("b"); b.textContent = KID_APP.name;
+    var s = document.createElement("span"); s.textContent = KID_APP.sub;
+    tx.appendChild(b); tx.appendChild(s);
+    var go = document.createElement("span"); go.className = "kb-go"; go.textContent = "열기 ›";
+    a.appendChild(ic); a.appendChild(tx); a.appendChild(go);
     return a;
   }
 
@@ -3024,6 +3061,7 @@
       em.appendChild(eb); em.appendChild(ep);
       grid.appendChild(em);
     }
+    if (items.length) grid.appendChild(makeKidBar());   // 자매 앱 「전국유소년농구대회」 한 줄 안내 — 목록 맨 위 1곳
     var curId = appMode === "feed" && VIEW[idx] ? VIEW[idx].id : "";
     var houseN = 0;
     items.forEach(function (v, i) {
